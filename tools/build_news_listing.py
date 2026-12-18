@@ -145,7 +145,7 @@ PAGE = '''<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>蜂王浆资讯 - 行业动态、产地行情与选购知识 | 蜂王浆.cn</title>
-<meta name="description" content="蜂王浆行业动态、产地行情、市场趋势与选购知识，共 {total} 篇，持续更新。按发布时间排列，每页 12 篇。">
+<meta name="description" content="蜂王浆行业动态、产地行情、市场价格、真假鉴别、食用禁忌与选购知识，共 {total} 篇，持续更新。按发布时间排列，每页 12 篇。">
 <link rel="canonical" href="{site}/news/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 55,17 55,47 32,60 9,47 9,17' fill='%23B07B2E'/%3E%3Cpolygon points='32,16 46,24 46,40 32,48 18,40 18,24' fill='%23F4EBD9'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23D9A441'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://miaoda.feishu.cn">
