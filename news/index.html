@@ -10,47 +10,47 @@
 <link rel="preconnect" href="https://miaoda.feishu.cn">
 <link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{{--bg:#FBF7EE;--bg-2:#F3EAD6;--card:#FFFFFF;--ink:#2A1F11;--muted:#7C6B52;
+:root{--bg:#FBF7EE;--bg-2:#F3EAD6;--card:#FFFFFF;--ink:#2A1F11;--muted:#7C6B52;
 --amber:#B07B2E;--amber-2:#D9A441;--amber-deep:#8A5A22;--dark:#231A0D;--line:rgba(138,98,36,.20);
---serif:"Noto Serif SC",serif;--sans:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}}
-*{{margin:0;padding:0;box-sizing:border-box}}
-body{{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.75;font-size:15.5px;-webkit-font-smoothing:antialiased}}
-a{{color:inherit;text-decoration:none}}
-.wrap{{max-width:1040px;margin:0 auto;padding:0 20px}}
-[hidden]{{display:none!important}}
-.top{{background:rgba(251,247,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}}
-.top-in{{max-width:1040px;margin:0 auto;padding:0 20px;height:62px;display:flex;align-items:center;gap:12px}}
-.logo{{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:900;font-size:19px}}
-.logo svg{{width:24px;height:24px}}
-.logo .dot{{color:var(--amber)}}
-.top .back{{margin-left:auto;font-size:13.5px;font-weight:600;color:var(--amber);display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--amber);border-radius:99px;transition:.15s}}
-.top .back:hover{{background:var(--amber);color:#FFF7E6}}
-.hero{{background:linear-gradient(160deg,var(--dark) 0%,#33260F 100%);color:#F6EBCF;padding:56px 0 46px}}
-.hero .kicker{{font-size:12px;letter-spacing:.2em;color:var(--amber-2);font-weight:700;margin-bottom:12px}}
-.hero h1{{font-family:var(--serif);font-weight:900;font-size:clamp(26px,4vw,40px);line-height:1.28;margin-bottom:14px}}
-.hero p{{color:#C9B98F;font-size:14.5px;max-width:660px}}
-.list{{padding:40px 0 10px}}
-.grid{{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}}
-.ncard{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;transition:.2s}}
-.ncard:hover{{transform:translateY(-3px);box-shadow:0 12px 28px rgba(90,62,18,.10);border-color:rgba(176,123,46,.5)}}
-.ncard .ntag{{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--amber-deep);background:var(--bg-2);border:1px solid var(--line);padding:3px 10px;border-radius:99px;align-self:flex-start}}
-.ncard h3{{font-family:var(--serif);font-size:18px;font-weight:900;line-height:1.45}}
-.ncard p{{font-size:13.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
-.ncard .ndate{{font-size:12.5px;color:#9A8A6C;font-variant-numeric:tabular-nums}}
-@media(max-width:820px){{.grid{{grid-template-columns:1fr}}}}
-.pager{{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:36px 0 8px}}
-.pg-btn{{min-width:42px;height:42px;padding:0 13px;border:1px solid var(--line);background:var(--card);color:var(--amber-deep);font-family:var(--sans);font-size:14px;font-weight:600;border-radius:10px;cursor:pointer;transition:transform .15s,border-color .15s,color .15s;display:inline-flex;align-items:center;justify-content:center}}
-.pg-btn:hover:not(:disabled):not(.on){{border-color:var(--amber);color:var(--amber);transform:translateY(-1px)}}
-.pg-btn.on{{background:var(--amber);border-color:var(--amber);color:#FFF7E6;box-shadow:0 6px 16px rgba(176,123,46,.24);cursor:default}}
-.pg-btn:disabled{{opacity:.42;cursor:not-allowed}}
-.pg-gap{{color:var(--muted);font-size:14px;padding:0 2px;letter-spacing:.06em}}
-.pg-info{{text-align:center;font-size:13px;color:var(--muted);margin-top:6px;padding-bottom:30px}}
-@media(max-width:520px){{.pg-btn{{min-width:38px;height:38px;padding:0 10px;font-size:13.5px}}}}
-.footer{{background:var(--dark);color:#B4A47E;padding:34px 0 26px;font-size:13px}}
-.footer .wrap{{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between}}
-.footer .mail{{color:var(--amber-2);font-weight:600}}
-.footer .disc{{width:100%;color:#8F8266;font-size:12px;line-height:1.8;border-top:1px solid rgba(217,164,65,.18);padding-top:14px;margin-top:6px}}
-a:focus-visible,.pg-btn:focus-visible{{outline:2px solid var(--amber);outline-offset:2px}}
+--serif:"Noto Serif SC",serif;--sans:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.75;font-size:15.5px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+.top{background:rgba(251,247,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top-in{max-width:1040px;margin:0 auto;padding:0 20px;height:62px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:900;font-size:19px}
+.logo svg{width:24px;height:24px}
+.logo .dot{color:var(--amber)}
+.top .back{margin-left:auto;font-size:13.5px;font-weight:600;color:var(--amber);display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--amber);border-radius:99px;transition:.15s}
+.top .back:hover{background:var(--amber);color:#FFF7E6}
+.hero{background:linear-gradient(160deg,var(--dark) 0%,#33260F 100%);color:#F6EBCF;padding:56px 0 46px}
+.hero .kicker{font-size:12px;letter-spacing:.2em;color:var(--amber-2);font-weight:700;margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(26px,4vw,40px);line-height:1.28;margin-bottom:14px}
+.hero p{color:#C9B98F;font-size:14.5px;max-width:660px}
+.list{padding:40px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ncard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:10px;transition:.2s}
+.ncard:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(90,62,18,.10);border-color:rgba(176,123,46,.5)}
+.ncard .ntag{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--amber-deep);background:var(--bg-2);border:1px solid var(--line);padding:3px 10px;border-radius:99px;align-self:flex-start}
+.ncard h3{font-family:var(--serif);font-size:18px;font-weight:900;line-height:1.45}
+.ncard p{font-size:13.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ncard .ndate{font-size:12.5px;color:#9A8A6C;font-variant-numeric:tabular-nums}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:36px 0 8px}
+.pg-btn{min-width:42px;height:42px;padding:0 13px;border:1px solid var(--line);background:var(--card);color:var(--amber-deep);font-family:var(--sans);font-size:14px;font-weight:600;border-radius:10px;cursor:pointer;transition:transform .15s,border-color .15s,color .15s;display:inline-flex;align-items:center;justify-content:center}
+.pg-btn:hover:not(:disabled):not(.on){border-color:var(--amber);color:var(--amber);transform:translateY(-1px)}
+.pg-btn.on{background:var(--amber);border-color:var(--amber);color:#FFF7E6;box-shadow:0 6px 16px rgba(176,123,46,.24);cursor:default}
+.pg-btn:disabled{opacity:.42;cursor:not-allowed}
+.pg-gap{color:var(--muted);font-size:14px;padding:0 2px;letter-spacing:.06em}
+.pg-info{text-align:center;font-size:13px;color:var(--muted);margin-top:6px;padding-bottom:30px}
+@media(max-width:520px){.pg-btn{min-width:38px;height:38px;padding:0 10px;font-size:13.5px}}
+.footer{background:var(--dark);color:#B4A47E;padding:34px 0 26px;font-size:13px}
+.footer .wrap{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between}
+.footer .mail{color:var(--amber-2);font-weight:600}
+.footer .disc{width:100%;color:#8F8266;font-size:12px;line-height:1.8;border-top:1px solid rgba(217,164,65,.18);padding-top:14px;margin-top:6px}
+a:focus-visible,.pg-btn:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 </style>
 </head>
 <body>

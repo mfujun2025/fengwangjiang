@@ -236,7 +236,7 @@ __SCRIPT__
 </html>
 '''
 
-out = PAGE.replace('{total}', str(total)).replace('{site}', SITE).replace('{cards}', card_html).replace('__SCRIPT__', JS)
+out = PAGE.replace('{total}', str(total)).replace('{site}', SITE).replace('{cards}', card_html).replace('__SCRIPT__', JS).replace('{{', '{').replace('}}', '}')
 os.makedirs(os.path.dirname(DST), exist_ok=True)
 open(DST, 'w', encoding='utf-8', newline='\n').write(out)
 print(f'已生成 {DST}：{total} 篇，最新 {latest}，大小 {len(out)} 字节')
