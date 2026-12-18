@@ -278,6 +278,20 @@ button{font-family:inherit;cursor:pointer}
 /* 焦点可见 */
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:6px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== 资讯分页 ===== */
+[hidden]{display:none!important}
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:32px 0 8px}
+.pg-btn{min-width:42px;height:42px;padding:0 13px;border:1px solid var(--line);background:var(--card);color:var(--amber-deep);font-family:var(--sans);font-size:14px;font-weight:600;border-radius:10px;cursor:pointer;transition:transform .15s,border-color .15s,color .15s;display:inline-flex;align-items:center;justify-content:center}
+.pg-btn:hover:not(:disabled):not(.on){border-color:var(--amber);color:var(--amber);transform:translateY(-1px)}
+.pg-btn.on{background:var(--amber);border-color:var(--amber);color:#FFF7E6;box-shadow:0 6px 16px rgba(176,123,46,.24);cursor:default}
+.pg-btn:disabled{opacity:.42;cursor:not-allowed}
+.pg-gap{color:var(--muted);font-size:14px;padding:0 2px;letter-spacing:.06em}
+.pg-info{text-align:center;font-size:13px;color:var(--muted);margin-top:6px}
+.more-link{margin-top:24px;text-align:center}
+.more-link a{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--amber);border:1px solid var(--amber);border-radius:99px;padding:10px 22px;transition:.18s}
+.more-link a:hover{background:var(--amber);color:#FFF7E6}
+@media(max-width:520px){.pg-btn{min-width:38px;height:38px;padding:0 10px;font-size:13.5px}.pg-step{padding:0 12px}}
 </style>
 </head>
 <body>
@@ -1028,6 +1042,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
           <span class="ndate">2026-10-12</span>
         </a>
       </div>
+      <p class="more-link"><a href="#news">查看全部资讯 <span aria-hidden="true">→</span></a></p>
     </div>
   </div>
 
@@ -1949,6 +1964,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
           <span class="ndate">2026-10-12</span>
         </a>
       </div>
+      <nav class="pager" id="newsPager" aria-label="资讯分页"></nav>
+      <p class="pg-info" id="newsInfo"></p>
     </div>
   </div>
 </section>
@@ -2002,7 +2019,10 @@ const state = { route:"home", q:"", chip:"全部" };
 
 /* ===== 视图路由 ===== */
 function navigate(){
-  const h = location.hash.replace("#","") || "home";
+  let h = location.hash.replace("#","") || "home";
+  let page = 0;
+  const pm = h.match(/^news-p(\d+)$/);
+  if(pm){ h = "news"; page = parseInt(pm[1], 10); }
   const views = ["home","brands","guide","join","news"];
   state.route = views.includes(h) ? h : "home";
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
@@ -2013,6 +2033,7 @@ function navigate(){
   });
   window.scrollTo({top:0, behavior:"auto"});
   if(state.route==="brands") renderBrandList();
+  if(state.route==="news") renderNewsPage(page || 1, {scroll:false});
 }
 window.addEventListener("hashchange", navigate);
 
@@ -2098,6 +2119,64 @@ document.getElementById("copyMail").addEventListener("click", async ()=>{
 const s = document.createElement("style");
 s.textContent = '#toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(16px);background:#2A1F11;color:#F6EBCF;font-size:13.5px;padding:11px 20px;border-radius:11px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.3)}#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}';
 document.head.appendChild(s);
+
+/* ===== 资讯分页（静态 HTML 全量保留，前端按页显示） ===== */
+const NEWS_PER = 12;
+const HOME_MAX = 6;
+const newsCards = Array.from(document.querySelectorAll("#newsList .news-card"));
+const homeCards = Array.from(document.querySelectorAll("#homeNews .news-card"));
+const newsPager = document.getElementById("newsPager");
+const newsInfo = document.getElementById("newsInfo");
+const newsTotalPages = Math.max(1, Math.ceil(newsCards.length / NEWS_PER));
+state.newsPage = 1;
+
+/* 首页只露出最新 6 篇，其余仍在 HTML 中（可被抓取），不做视觉堆叠 */
+homeCards.forEach((c,i)=>{ c.hidden = i >= HOME_MAX; });
+
+function newsPageItems(cur, total){
+  if(total <= 7) return Array.from({length: total}, (_,i)=>i+1);
+  const items = [1];
+  const start = Math.max(2, Math.min(cur-1, total-3));
+  const end = Math.min(total-1, Math.max(cur+1, 3));
+  if(start > 2) items.push("gap");
+  for(let i=start;i<=end;i++) items.push(i);
+  if(end < total-1) items.push("gap");
+  items.push(total);
+  return items;
+}
+
+function renderNewsPage(page, opts){
+  opts = opts || {};
+  page = Math.min(Math.max(1, page|0), newsTotalPages);
+  state.newsPage = page;
+  const from = (page-1)*NEWS_PER;
+  newsCards.forEach((c,i)=>{ c.hidden = (i < from || i >= from+NEWS_PER); });
+  if(newsPager){
+    let html = '<button type="button" class="pg-btn pg-step" data-page="'+(page-1)+'"'+(page===1?' disabled':'')+' aria-label="上一页">上一页</button>';
+    newsPageItems(page, newsTotalPages).forEach(x=>{
+      if(x === "gap"){ html += '<span class="pg-gap" aria-hidden="true">…</span>'; }
+      else { html += '<button type="button" class="pg-btn'+(x===page?' on':'')+'" data-page="'+x+'"'+(x===page?' aria-current="page"':' aria-label="第'+x+'页"')+'>'+x+'</button>'; }
+    });
+    html += '<button type="button" class="pg-btn pg-step" data-page="'+(page+1)+'"'+(page===newsTotalPages?' disabled':'')+' aria-label="下一页">下一页</button>';
+    newsPager.innerHTML = html;
+  }
+  if(newsInfo) newsInfo.textContent = "第 " + page + " / " + newsTotalPages + " 页 · 共 " + newsCards.length + " 篇";
+  const h = page === 1 ? "#news" : "#news-p" + page;
+  if(location.hash !== h){ history.replaceState(null, "", h); }
+  if(opts.scroll){
+    const sec = document.getElementById("news");
+    if(sec) window.scrollTo({top: sec.offsetTop + 120, behavior:"smooth"});
+  }
+}
+
+if(newsPager){
+  newsPager.addEventListener("click", e=>{
+    const b = e.target.closest(".pg-btn");
+    if(!b || b.disabled) return;
+    const target = parseInt(b.getAttribute("data-page"), 10);
+    if(!isNaN(target)) renderNewsPage(target, {scroll:true});
+  });
+}
 
 navigate();
 </script>
